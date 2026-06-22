@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="真实的旅行分享 — 每个国家、每座城市、每处自然都有属于自己的封面">
+    <title>Wander — 看见真实的世界</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ============ TOP NAV ============ -->
+    <nav class="topnav" id="topnav">
+        <div class="topnav-inner">
+            <a href="#home" class="brand">Wander</a>
+            <ul class="topnav-menu">
+                <li><button class="tab-btn active" data-tab="world">世界</button></li>
+                <li><button class="tab-btn" data-tab="domestic">国内</button></li>
+                <li><button class="tab-btn" data-tab="nature">自然</button></li>
+                <li><button class="tab-btn" data-tab="humanity">人文</button></li>
+                <li><button class="tab-btn" data-tab="tech">科技</button></li>
+                <li><button class="tab-btn" data-tab="culture">文化</button></li>
+            </ul>
+            <div class="nav-right">
+                <button class="post-btn" id="openPost">+ 分享</button>
+                <div class="user-area" id="userArea">
+                    <button class="user-btn" id="openLogin">登录</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="home" class="main">
+
+        <!-- ============ HERO ============ -->
+        <section class="hero" data-theme="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-inner">
+                <h1 class="hero-title">每个地方，<br>都有自己的封面。</h1>
+                <p class="hero-sub">来自旅行者的第一手攻略、评价与故事。</p>
+                <div class="hero-cta">
+                    <button class="btn-primary" onclick="document.getElementById('openPost').click()">分享你的故事</button>
+                    <a class="btn-ghost" href="#destinations">浏览目的地 →</a>
+                </div>
+            </div>
+            <div class="hero-scroll" aria-hidden="true">向下滑动 · 看见世界</div>
+        </section>
+
+        <!-- ============ DESTINATIONS (horizontal swipe) ============ -->
+        <section class="destinations" id="destinations">
+            <div class="section-head reveal">
+                <p class="eyebrow">目的地</p>
+                <h2>左右滑动，挑一个出发。</h2>
+                <p>每个国家、每座城市都有自己最具代表性的封面。</p>
+            </div>
+
+            <div class="swipe-wrap">
+                <button class="swipe-arrow arrow-left" aria-label="向左">‹</button>
+                <div class="swipe-track" id="swipeTrack">
+                    <!-- items injected by JS -->
+                </div>
+                <button class="swipe-arrow arrow-right" aria-label="向右">›</button>
+            </div>
+            <div class="swipe-dots" id="swipeDots"></div>
+        </section>
+
+        <!-- ============ PARALLAX LANDMARK BANNER ============ -->
+        <section class="landmark-section">
+            <div class="landmark-banner" id="landmarkBanner">
+                <div class="landmark-sky landmark-sky-japan"></div>
+                <div class="landmark-building landmark-building-japan"></div>
+                <div class="landmark-content reveal">
+                    <p class="landmark-country">日本 · 京都</p>
+                    <h2>千本鸟居的朱红。</h2>
+                    <p>顺着伏见稻荷的石板路一路向上，你会明白为什么日本人说这里是"通往另一个世界的入口"。</p>
+                    <a href="#tabSection" class="btn-primary">查看相关攻略</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="landmark-section">
+            <div class="landmark-banner">
+                <div class="landmark-sky landmark-sky-iceland"></div>
+                <div class="landmark-building landmark-building-iceland"></div>
+                <div class="landmark-content reveal">
+                    <p class="landmark-country">冰岛 · 雷克雅未克</p>
+                    <h2>追极光的七个夜晚。</h2>
+                    <p>零下 20 度的夜空下，绿色极光像潮水一样从地平线涌上来。那一刻你会觉得，等待是值得的。</p>
+                    <a href="#tabSection" class="btn-primary">查看相关攻略</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="landmark-section">
+            <div class="landmark-banner">
+                <div class="landmark-sky landmark-sky-italy"></div>
+                <div class="landmark-building landmark-building-italy"></div>
+                <div class="landmark-content reveal">
+                    <p class="landmark-country">意大利 · 佛罗伦萨</p>
+                    <h2>文艺复兴的黄昏。</h2>
+                    <p>从米开朗基罗广场俯瞰整座城，圣母百花穹顶在夕阳里变成琥珀色。</p>
+                    <a href="#tabSection" class="btn-primary">查看相关攻略</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="landmark-section">
+            <div class="landmark-banner">
+                <div class="landmark-sky landmark-sky-china"></div>
+                <div class="landmark-building landmark-building-china"></div>
+                <div class="landmark-content reveal">
+                    <p class="landmark-country">中国 · 北京</p>
+                    <h2>故宫的红墙与白雪。</h2>
+                    <p>一场雪之后，北京变成了北平。角楼的水面倒影，是全世界摄影师共同的朝圣地。</p>
+                    <a href="#tabSection" class="btn-primary">查看相关攻略</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ TAB / POSTS ============ -->
+        <section class="tab-section" id="tabSection">
+            <div class="section-head reveal">
+                <p class="eyebrow" id="tabEyebrow">世界</p>
+                <h2 id="tabTitle">不同的国家，不同的风景。</h2>
+                <p class="tab-desc" id="tabDesc">按地区浏览旅行者的真实分享，也可以发表你去过或想去的地方。</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-group" id="filterGroup">
+                    <button class="chip active" data-region="all">全部</button>
+                    <button class="chip" data-region="asia">亚洲</button>
+                    <button class="chip" data-region="europe">欧洲</button>
+                    <button class="chip" data-region="americas">美洲</button>
+                    <button class="chip" data-region="africa">非洲</button>
+                    <button class="chip" data-region="oceania">大洋洲</button>
+                </div>
+                <div class="city-picker" id="cityPicker">
+                    <label>选择城市</label>
+                    <select id="citySelect">
+                        <option value="current">当前定位 · 上海</option>
+                        <option value="beijing">北京</option>
+                        <option value="chengdu">成都</option>
+                        <option value="hangzhou">杭州</option>
+                        <option value="xian">西安</option>
+                        <option value="xiamen">厦门</option>
+                        <option value="lijiang">丽江 / 香格里拉</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="posts-grid" id="postsGrid"></div>
+
+            <div class="post-cta reveal">
+                <p>去过很棒的地方？或者正在寻找灵感？</p>
+                <button class="btn-primary" onclick="document.getElementById('openPost').click()">发布你的分享</button>
+            </div>
+        </section>
+
+        <!-- ============ QUOTE ============ -->
+        <section class="quote-section">
+            <p class="quote">"世界是一本书，不去旅行的人，只读了其中一页。"</p>
+            <p class="quote-author">— 圣奥古斯丁</p>
+        </section>
+
+        <footer class="footer">
+            <p>© 2026 Wander · 由真实旅行者共同书写</p>
+        </footer>
+    </main>
+
+    <!-- ============ POST MODAL ============ -->
+    <div class="modal" id="postModal" aria-hidden="true">
+        <div class="modal-backdrop" data-close="post"></div>
+        <div class="modal-card">
+            <button class="modal-close" data-close="post" aria-label="关闭">×</button>
+            <h3>分享你的旅行</h3>
+            <p class="modal-sub">写下真实的感受，系统会为你匹配对应目的地的封面。</p>
+            <form id="postForm">
+                <label>
+                    <span>分类</span>
+                    <select name="category" id="postCategory">
+                        <option value="world">世界</option>
+                        <option value="domestic">国内</option>
+                        <option value="nature">自然</option>
+                        <option value="humanity">人文</option>
+                        <option value="tech">科技</option>
+                        <option value="culture">文化</option>
+                    </select>
+                </label>
+                <label>
+                    <span>目的地（可选，会用于匹配封面）</span>
+                    <select name="destination" id="postDestination">
+                        <option value="">— 选择一个国家 / 城市 —</option>
+                    </select>
+                </label>
+                <label>
+                    <span>自定义地点（如 "京都 · 伏见稻荷"）</span>
+                    <input type="text" name="place" placeholder="留空则使用上方目的地" maxlength="40">
+                </label>
+                <label>
+                    <span>标题</span>
+                    <input type="text" name="title" placeholder="一句话描述你的经历或问题" required maxlength="60">
+                </label>
+                <label>
+                    <span>内容</span>
+                    <textarea name="content" rows="5" placeholder="分享攻略、费用、感受，或提出你的问题……" required maxlength="600"></textarea>
+                </label>
+                <label class="inline">
+                    <input type="checkbox" name="isQuestion">
+                    <span>这是一个提问（我想去这个地方，寻求网友解答）</span>
+                </label>
+                <div class="modal-actions">
+                    <button type="button" class="btn-ghost" data-close="post">取消</button>
+                    <button type="submit" class="btn-primary">发布</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ LOGIN MODAL ============ -->
+    <div class="modal" id="loginModal" aria-hidden="true">
+        <div class="modal-backdrop" data-close="login"></div>
+        <div class="modal-card">
+            <button class="modal-close" data-close="login" aria-label="关闭">×</button>
+            <h3 id="loginTitle">登录 Wander</h3>
+            <p class="modal-sub" id="loginSub">登录后即可发布分享、点赞、评论。</p>
+            <form id="loginForm">
+                <label>
+                    <span>用户名 / 昵称</span>
+                    <input type="text" name="username" placeholder="给你自己起个名字" required maxlength="20" autocomplete="username">
+                </label>
+                <label>
+                    <span>密码</span>
+                    <input type="password" name="password" placeholder="至少 4 位" required minlength="4" maxlength="40" autocomplete="current-password">
+                </label>
+                <p class="form-tip" id="formTip"></p>
+                <div class="modal-actions">
+                    <button type="button" class="btn-ghost" id="switchMode">没有账号？去注册</button>
+                    <button type="submit" class="btn-primary" id="loginSubmit">登录</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">已发布 ✓</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
